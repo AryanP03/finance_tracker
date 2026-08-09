@@ -105,7 +105,7 @@ router.post("/messages", authMiddleware, async (req, res) => {
         // Fetch conversation history
         const recentMessages = await ChatMessage.find({ user_id: req.user.id })
           .sort({ timestamp: -1 })
-          .limit(10);
+          .limit(4);
 
         const allMapped = recentMessages
           .reverse()
